@@ -92,6 +92,20 @@ I'm an aspiring **Data Analyst** who enjoys transforming raw data into clear rep
 
 ## 🚀 Project Highlights
 
+### 🏨 Hotel Bookings Business Analytics
+**SQL · Power BI · Python · API Integration**
+
+A business-focused case study covering hotel booking data quality, normalized schema design, ETL, channel discount intensity, OTA coupon behaviour, customer mix, and public-holiday proximity.
+
+- Reconciled 12,000 source records to 11,661 valid bookings using documented data-quality rules.
+- Identified OTA discount intensity of 7.31% versus a platform average of 5.34%.
+- Compared coupon and no-coupon cancellation behaviour and net amount per room.
+- Built a Python holiday-proximity tagger using the Nager.Date API with an offline fallback.
+- Documented analytical corrections, assumptions, data privacy, and business recommendations.
+
+**Repository:** [Hotel Bookings Business Analytics](https://github.com/itsrohit86/itsrohit86/tree/main/hotel-bookings-business-analytics)
+
+
 ### 🧾 Retail Sales & Financial Analytics Application
 **AppSheet · Google Sheets · Google Apps Script**
 
