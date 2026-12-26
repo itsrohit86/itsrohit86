@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="920" viewBox="0 0 1200 920">
+<rect width="1200" height="920" fill="#f4f7fa"/>
+<rect width="1200" height="110" fill="#102b43"/>
+<text x="52" y="48" fill="#b8d6e8" font-family="Arial,sans-serif" font-size="17" letter-spacing="2">HOTEL BOOKINGS  |  VERIFIED AGGREGATE RESULTS</text>
+<text x="52" y="83" fill="#ffffff" font-family="Arial,sans-serif" font-size="30" font-weight="700">Key analytical comparisons</text>
+<g font-family="Arial,sans-serif">
+<rect x="36" y="140" width="550" height="330" rx="16" fill="#ffffff" stroke="#d9e3eb" stroke-width="2"/>
+<text x="62" y="180" fill="#173d5b" font-size="23" font-weight="700">Discount intensity by channel</text>
+<text x="62" y="210" fill="#698095" font-size="15">Percentage of gross realized revenue</text>
+<line x1="90" y1="400" x2="540" y2="400" stroke="#cbd7e1" stroke-width="2"/>
+<g fill="#4a7d9c"><rect x="110" y="288" width="58" height="112" rx="5"/><rect x="220" y="282" width="58" height="118" rx="5"/><rect x="330" y="280" width="58" height="120" rx="5"/></g>
+<rect x="440" y="203" width="58" height="197" rx="5" fill="#d95d58"/>
+<g fill="#173d5b" font-size="17" text-anchor="middle"><text x="139" y="275">4.16%</text><text x="249" y="269">4.37%</text><text x="359" y="267">4.45%</text><text x="469" y="190">7.31%</text></g>
+<g fill="#60788c" font-size="14" text-anchor="middle"><text x="139" y="425">Corporate</text><text x="249" y="425">Direct</text><text x="359" y="425">Travel Agent</text><text x="469" y="425">OTA</text></g>
+<text x="62" y="453" fill="#0d8177" font-size="17" font-weight="700">Platform average: 5.34%  |  OTA gap: +1.97 pp</text>
+
+<rect x="614" y="140" width="550" height="330" rx="16" fill="#ffffff" stroke="#d9e3eb" stroke-width="2"/>
+<text x="640" y="180" fill="#173d5b" font-size="23" font-weight="700">OTA cancellation rate</text>
+<text x="640" y="210" fill="#698095" font-size="15">Cancelled divided by all valid OTA bookings</text>
+<line x1="690" y1="400" x2="1100" y2="400" stroke="#cbd7e1" stroke-width="2"/>
+<rect x="755" y="240" width="95" height="160" rx="6" fill="#4a7d9c"/>
+<rect x="930" y="241" width="95" height="159" rx="6" fill="#d95d58"/>
+<g fill="#173d5b" font-size="22" font-weight="700" text-anchor="middle"><text x="802" y="230">22.06%</text><text x="977" y="231">21.89%</text></g>
+<g fill="#60788c" font-size="17" text-anchor="middle"><text x="802" y="431">No coupon</text><text x="977" y="431">With coupon</text></g>
+<text x="640" y="453" fill="#60788c" font-size="16">Only a 0.17 percentage-point difference.</text>
+
+<rect x="36" y="500" width="550" height="330" rx="16" fill="#ffffff" stroke="#d9e3eb" stroke-width="2"/>
+<text x="62" y="540" fill="#173d5b" font-size="23" font-weight="700">OTA average net amount per room</text>
+<text x="62" y="570" fill="#698095" font-size="15">Completed bookings only  |  INR</text>
+<line x1="90" y1="760" x2="540" y2="760" stroke="#cbd7e1" stroke-width="2"/>
+<rect x="150" y="610" width="110" height="150" rx="6" fill="#4a7d9c"/>
+<rect x="345" y="630" width="110" height="130" rx="6" fill="#d95d58"/>
+<g fill="#173d5b" font-size="20" font-weight="700" text-anchor="middle"><text x="205" y="600">₹23,126</text><text x="400" y="620">₹20,096</text></g>
+<g fill="#60788c" font-size="17" text-anchor="middle"><text x="205" y="790">No coupon</text><text x="400" y="790">With coupon</text></g>
+<text x="62" y="817" fill="#bd5a3e" font-size="17" font-weight="700">Coupon group is 13.1% lower on this metric.</text>
+
+<rect x="614" y="500" width="550" height="330" rx="16" fill="#ffffff" stroke="#d9e3eb" stroke-width="2"/>
+<text x="640" y="540" fill="#173d5b" font-size="23" font-weight="700">Holiday-proximity booking value</text>
+<text x="640" y="570" fill="#698095" font-size="15">Average booking value for Completed stays  |  INR</text>
+<line x1="690" y1="760" x2="1100" y2="760" stroke="#cbd7e1" stroke-width="2"/>
+<rect x="755" y="620" width="95" height="140" rx="6" fill="#d95d58"/>
+<rect x="930" y="600" width="95" height="160" rx="6" fill="#4a7d9c"/>
+<g fill="#173d5b" font-size="18" font-weight="700" text-anchor="middle"><text x="802" y="610">₹30,419</text><text x="977" y="590">₹32,147</text></g>
+<g fill="#60788c" font-size="16" text-anchor="middle"><text x="802" y="790">Holiday ±2d</text><text x="977" y="790">Ordinary</text></g>
+<text x="640" y="817" fill="#bd5a3e" font-size="17" font-weight="700">Holiday-proximity value is 5.38% lower.</text>
+</g>
+<text x="40" y="885" fill="#6b7f91" font-family="Arial,sans-serif" font-size="16">All figures are aggregate descriptive comparisons from 11,661 valid bookings. They do not establish causation.</text>
+</svg>
