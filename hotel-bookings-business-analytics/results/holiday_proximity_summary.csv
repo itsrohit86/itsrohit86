@@ -1,0 +1,3 @@
+holiday_tag,all_valid_bookings,completed_bookings,cancelled_bookings,no_show_bookings,cancellation_rate_all_valid_pct,avg_booking_value_completed_inr,avg_adr_completed_inr,avg_stay_nights_completed
+Holiday (±2d),2653,2055,525,73,19.79,30418.97,7639.25,2.85
+Ordinary,9008,7021,1709,278,18.97,32147.33,8182.52,2.86
