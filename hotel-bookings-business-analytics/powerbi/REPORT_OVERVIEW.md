@@ -1,37 +1,32 @@
 # Power BI Report Overview
 
-The submitted Power BI file is named `Section-02.pbix`. Inspection of its report definition shows five report pages.
+The submitted Power BI file (Section-02.pbix) has five report pages. The report definition shows the structure below. The PBIX itself is not published here while its embedded model contains customer-level fields such as customer_name and customer_home_city.
 
-## Page coverage
+## Report sections
 
-### SE-02, B1 — Booking-channel discount intensity
-A clustered column chart displays Discount Intensity % by booking channel, filtered to completed bookings.
+### B1 — Discount landscape (two pages)
+- Clustered column chart: Discount Intensity by Booking Channel (Completed Bookings).
+- Summary table: Completed Bookings, Completed Gross Revenue, Total Discount, Net Revenue, and Discount Intensity %.
 
-### SE-02, B1 — Booking-channel performance table
-A table includes:
-- Booking channel
-- Completed bookings
-- Completed gross revenue
-- Completed discount
-- Net revenue
-- Discount intensity %
+### B2 — OTA customer mix
+Three share tables compare OTA mix with platform mix by customer segment, customer home city, and loyalty tier.
 
-### SE-02, B2 — Customer profile and channel mix
-Three tables compare OTA Share %, Platform Share %, and the percentage-point difference by:
-- Customer home city
-- Customer loyalty tier
-- Customer segment (primary differentiator)
+### B3 — OTA coupon behaviour (two pages)
+- Table: booking group, booking counts, completed/cancelled counts, cancellation rate, and average net amount per room for completed bookings.
+- Two clustered-column visuals: cancellation rate and completed-booking average net amount per room.
 
-### SE-02, B3 — Coupon validation summary
-A table includes coupon validation, completed bookings, cancelled bookings, cancellation rate, and average net amount per room for completed bookings.
+## Quality issue found in submitted B3 page
 
-### SE-02, B3 — OTA coupon versus no-coupon performance
-The OTA-filtered page contains comparisons by coupon validation for:
-- Cancellation rate
-- Average net amount per room (completed bookings)
+The B3 chart, table, and written finding use different cancellation-rate populations:
+- Chart: raw OTA records including No-Show.
+- Table: Completed + Cancelled records, excluding No-Show from the denominator.
+- Written finding: cleaned records including No-Show.
 
-## Publication note
+This public analysis uses one consistent definition: Cancelled / all valid OTA bookings, including No-Show. See docs/QUALITY_REVIEW_AND_FIXES.md.
 
-The PBIX itself is not included in this first public upload because the embedded model has customer-related columns, including customer name and home city. Add the report file only after confirming that the source data is synthetic/public or after removing or anonymizing identifying fields.
+Before publishing the PBIX:
+1. Remove or anonymize customer-identifying values from the embedded model.
+2. Reconcile B3 cancellation-rate measures across visuals, table, and narrative.
+3. Re-export and verify all report pages.
 
-This document describes report structure from the submitted PBIX definition. It does not report actual KPI values or claim a validated business conclusion.
+The charts in assets/ are PNG renders generated from recalculated aggregate results, not screenshots of the unreconciled PBIX.
