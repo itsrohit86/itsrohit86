@@ -15,6 +15,8 @@ The analysis answers two business questions:
 
 The assessment's data-quality filters retain **11,661 of 12,000 bookings**. All published results are aggregate-only. The raw CSV and PBIX are deliberately excluded because they contain customer-level fields.
 
+**Want the full process?** Read the [Step-by-Step Project Walkthrough](./docs/PROJECT_WALKTHROUGH.md) for the complete workflow: data profiling, Power Query M, DAX measures, report design, 3NF modelling, SQL ETL, window functions, Python API integration, validation, and limitations.
+
 ## Key Findings
 
 | Area | Result |
@@ -56,7 +58,7 @@ Discount intensity is calculated as:
 
 `SUM(discount_amount) / SUM(total_amount + discount_amount)`
 
-The analysis uses Completed bookings after the data-quality filters.
+The analysis uses Completed bookings after the data-quality filters. In Power BI, Power Query M enforces the validity rules and standardizes Coupon_Status before DAX measures are evaluated.
 
 | Booking channel | Discount intensity |
 |---|---:|
@@ -128,6 +130,17 @@ Run instructions are in [Python README](./python/README.md). The script exports 
 
 > **API maintenance note:** The assignment specifies the Nager.Date v3 endpoint. Its published retirement date is 31 January 2027, so the script should be migrated to v4 before that date. See the [Nager.Date API documentation](https://date.nager.at/swagger/index.html) and [v4 migration examples](https://github.com/nager/Nager.Date/blob/main/doc/examples/rest-api.md).
 
+## Step-by-Step Methodology
+
+The implementation is documented in the [complete project walkthrough](./docs/PROJECT_WALKTHROUGH.md). It explains what was done and how each tool was used, including:
+
+1. **Profile:** 12,000 rows, 28 columns, entity resolution, encoding issues, invalid reviews, and quality filters.
+2. **Power Query:** explicit type casting, an `Is_Valid` Boolean column, and normalized `Coupon_Status`.
+3. **DAX:** Completed-only financials, discount intensity, OTA/platform share, cancellation rate, and average net amount per room.
+4. **Visuals:** channel discount landscape, customer-mix tables, and OTA coupon comparison.
+5. **SQL:** normalized parent/child tables, constraints, index, parent-first ETL, CTEs, and window functions.
+6. **Python:** public-holiday API, fallback handling, pandas validation, holiday-proximity feature, and aggregate comparisons.
+
 ## Repository Structure
 
 ```text
@@ -143,6 +156,7 @@ hotel-bookings-business-analytics/
 │   ├── AI_USAGE_AND_VERIFICATION.md
 │   ├── DATA_DICTIONARY.md
 │   ├── KEY_FINDINGS.md
+│   ├── PROJECT_WALKTHROUGH.md
 │   ├── QUALITY_REVIEW_AND_FIXES.md
 │   └── RECOMMENDATIONS.md
 ├── powerbi/
