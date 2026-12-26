@@ -1,6 +1,12 @@
-data/hotel_bookings.csv
-data/hotel_bookings (1).csv
-results/tagged_hotel_bookings_2024.csv
+# Exclude raw assessment data and row-level outputs at any folder depth.
+**/data/hotel_bookings.csv
+**/data/hotel_bookings (1).csv
+**/results/tagged_hotel_bookings_2024.csv
+**/tagged_hotel_bookings_2024.csv
+
+# Do not publish editable reports containing embedded customer-level data.
 *.pbix
-__pycache__/
-.venv/
+
+# Python local environment and caches.
+**/__pycache__/
+**/.venv/
