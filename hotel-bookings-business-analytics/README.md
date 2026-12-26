@@ -1,99 +1,112 @@
 # Hotel Bookings Business Analytics
 
-> **Portfolio project | SQL + Power BI | In Progress**
+> **Business Analytics Case Study | SQL + Power BI + Python | In Progress**
 
-A business analytics project using hotel booking data to explore booking quality, customer and property dimensions, booking-channel performance, discounts, coupon usage, cancellation patterns, and realized revenue.
+![Hotel bookings project overview](./assets/hotel-bookings-project-overview.png)
 
-## Project Objectives
+A business-focused case study built from a 12,000-row hotel-booking dataset. It combines data-quality checks, normalized schema design, ETL, discount analysis, customer-mix analysis, Power BI reporting, and a Python API mini-project.
 
-- Explore the booking source table and identify data-quality issues.
-- Design a normalized analytics schema for customers, properties, bookings, and reviews.
-- Load dimension and fact-style tables while applying documented cleaning rules.
-- Answer booking and revenue questions using SQL.
-- Present booking-channel, discount, customer-segment, and coupon comparisons in Power BI.
+## Executive Summary
 
-## Tools & Technologies
+The project addresses two commercial questions:
 
-- **SQL:** MySQL-oriented syntax (including `DATE_FORMAT`, `YEAR`, `GROUP_CONCAT`, and `TINYINT`)
-- **Power BI:** Report pages, visual comparisons, and KPI measures
-- **Python / pandas:** Referenced in the accompanying AI-use and verification note for a later analysis section; the related script is not included in this first upload.
+1. Where is discount intensity concentrated across booking channels, and do OTA coupons appear to improve booking behaviour?
+2. How does a check-in within ±2 days of an Indian public holiday relate to booking value, stay length, and cancellations?
+
+The assessment validity rules retain **11,661 of 12,000 bookings**. The row-level source CSV and PBIX are intentionally excluded from this public repository while customer-level data remains in the files.
+
+## Key Results
+
+| Metric | Recalculated finding |
+|---|---:|
+| Source bookings | 12,000 |
+| Valid bookings after data-quality filters | 11,661 |
+| Platform-wide discount intensity | 5.34% |
+| OTA discount intensity | 7.31% |
+| OTA gap above platform average | +1.97 percentage points |
+| Holiday-proximity bookings | 2,653 (22.75%) |
+| Average completed booking value near holidays | 5.38% lower than ordinary dates |
+| OTA coupon group average net amount per room | 13.1% lower than no-coupon group |
+
+These are descriptive comparisons, not causal estimates. Definitions and data filters are documented in the findings and quality-review notes.
+
+## Visual Findings
+
+### Discount intensity by booking channel
+![Discount intensity](./assets/channel_discount_intensity.png)
+
+### OTA coupon behaviour
+![OTA cancellation rate](./assets/ota_cancellation_rate.png)
+
+![OTA average net amount per room](./assets/ota_net_per_room.png)
+
+### Customer mix and holiday proximity
+![OTA customer mix](./assets/ota_customer_segment_mix.png)
+
+![Holiday booking value](./assets/holiday_booking_value.png)
+
+![Holiday cancellation rate](./assets/holiday_cancellation_rate.png)
+
+## Workflow
+
+1. **Explore and validate:** profile keys, dates, coupon encodings, cancelled reviews, and rating-scale quirks.
+2. **Model:** normalize customers, properties, bookings, and reviews.
+3. **Load and clean:** apply stay-date, signup-date, positive-room, and coupon-normalization rules.
+4. **Analyze:** use SQL joins, aggregations, CTEs, and window functions to study discount erosion and customer mix.
+5. **Enrich:** call Nager.Date from Python, tag holiday-proximity check-ins, and compare the two booking groups.
 
 ## Repository Structure
 
+- `sql/` — data-quality checks, schema, ETL, Section 3 queries, and discount case queries.
+- `python/` — holiday tagger, requirements, and run instructions.
+- `powerbi/` — submitted Power BI report layout and publication notes.
+- `results/` — aggregate-only result tables; no row-level customer records.
+- `assets/` — PNG project overview and result charts.
+- `docs/` — data dictionary, findings, recommendations, quality review, and AI-use note.
+
+## SQL Skills
+
+Data-quality checks, relational schema design, primary/foreign keys, constraints, indexing, INSERT...SELECT ETL, NULL normalization, joins, GROUP BY, conditional aggregation, CASE, CTEs, DENSE_RANK, and running totals with SUM() OVER.
+
+## Python Skills
+
+Requests API calls with timeout/error handling, fallback data, explicit DD-MM-YYYY parsing, pandas cleaning, calendar-window feature engineering, grouped summaries, and aggregate CSV output.
+
+## Run the Holiday Tagger
+
+```bash
+pip install -r python/requirements.txt
+# Place your authorized source CSV at data/hotel_bookings.csv
+python python/holiday_tagger.py
 ```
-hotel-bookings-business-analytics/
-├── README.md
-├── sql/
-│   ├── 01_initial_data_exploration.sql
-│   ├── 02_create_normalized_schema.sql
-│   ├── 03_load_and_clean_tables.sql
-│   └── 04_business_questions.sql
-├── powerbi/
-│   └── REPORT_OVERVIEW.md
-└── docs/
-    └── AI_USAGE_AND_VERIFICATION.md
+
+For an offline reproduction using the assignment fallback dates:
+
+```bash
+python python/holiday_tagger.py --offline
 ```
 
-## Data Model
+The script exports only an aggregate summary; it does not write row-level customer records.
 
-The SQL schema defines four tables:
+## Important Corrections Made During Review
 
-| Table | Purpose |
-|---|---|
-| `customers` | Customer attributes such as segment, signup date, home city, and loyalty tier |
-| `properties` | Property attributes including city, star rating, type, and total rooms |
-| `bookings` | Booking dates, room details, channel, pricing, coupon, payment, and status |
-| `reviews` | Optional review ratings and dates linked to bookings |
+- **Section 3 B-Q1:** the submitted query ranked by realized revenue, but the prompt asks for the most Completed bookings. The corrected query ranks by COUNT(booking_id). Standard is the top room type across all four property categories after cleaning.
+- **Section 2 B3:** the submitted chart, table, and written finding used different cancellation-rate denominators. This repository standardizes the rate as Cancelled / all valid OTA bookings, including No-Show: 22.06% without coupon vs. 21.89% with coupon.
+- **Section 2 B1:** the written finding omitted the platform benchmark. Platform intensity is 5.34%; OTA is +1.97 pp above it.
+- **Section 2 B4:** ₹32.54 lakh is a modeled discount-spend scenario under a 15% volume-attrition assumption, not proven net margin recovery.
 
-The schema uses primary keys, foreign keys, a unique property-name/city constraint, check constraints for valid stay dates and positive room counts, and an index on booking status and check-in date.
+See [Quality Review and Fixes](./docs/QUALITY_REVIEW_AND_FIXES.md).
 
-## Data Preparation Covered
+## Privacy and Limitations
 
-The load script:
-- Loads distinct customer and property records.
-- Normalizes blank or missing loyalty tiers to `None`.
-- Converts blank or placeholder coupon values such as `NONE` to SQL `NULL`.
-- Loads bookings only when checkout is after check-in, booking date is on/after customer signup, and room count is positive.
-- Loads non-empty review ratings for bookings that are not cancelled.
+- The original CSV contains customer names and customer-level attributes; it is not published here.
+- The PBIX contains customer-level fields such as customer name and home city. It is held back until the embedded model is anonymized and B3 measures are reconciled.
+- Nager.Date coverage is not exhaustive for every local/state or lunar-calendar observance. The v3 API used for the assessment is scheduled to reach end of life on 31 January 2027; a future maintenance update should migrate to v4.
+- Holiday proximity is a descriptive ±2-day check-in rule, not a causal measure of holiday demand.
+- The source covers 2024 only; results should not be generalized to later years without validation.
 
-## SQL Analysis Included
+## Author
 
-### Initial exploration
-- Check property names appearing across multiple cities.
-- Measure actual coupon usage versus missing/placeholder coupon values.
-- Inspect cancelled bookings that have a review rating.
+**Rohit Jaiswal** · Data Analyst Portfolio
 
-### Business questions
-- Find the top room type by realized revenue within each property type for completed bookings, using `DENSE_RANK()`.
-- Calculate 2024 monthly realized revenue and a cumulative running total using a CTE and a window function.
-
-## Power BI Report Coverage
-
-The provided Power BI report definition includes five report pages covering:
-- Discount intensity by booking channel for completed bookings.
-- Booking-channel summary metrics: completed bookings, gross revenue, discounts, net revenue, and discount intensity.
-- OTA share versus platform share by customer home city, loyalty tier, and customer segment.
-- Completed and cancelled booking counts, cancellation rate, and average net amount per room by coupon validation.
-- OTA coupon versus no-coupon comparisons for cancellation rate and average net amount per room.
-
-See [Power BI report overview](./powerbi/REPORT_OVERVIEW.md).
-
-## Current Scope & Next Additions
-
-This is the **first upload batch** and the project remains in progress. Additional SQL, Python, Power BI, screenshots, source-data documentation, and findings can be added as they are supplied and reviewed.
-
-The SQL files and documentation in this repository reflect the files currently received. No source dataset or validated KPI output is included in this upload, so this README does not claim specific booking volumes, revenue values, or business conclusions.
-
-## Data Privacy
-
-The Power BI file includes customer-related fields such as customer name and home city. The `.pbix` file is intentionally not included in this public upload until the source data is confirmed to be synthetic or safely anonymized. Do not publish raw customer-identifying records.
-
-## AI Use & Verification
-
-The accompanying note transparently describes where an AI assistant was used to scaffold parts of a later Python section and what was independently checked and corrected. See [AI usage and verification](./docs/AI_USAGE_AND_VERIFICATION.md).
-
-## Project Status
-
-<badge>In Progress</badge>
-
-The first SQL and documentation files are published. More project components will be added as they become available, and query logic/results should be validated before presenting them as final business findings.
+[GitHub Profile](https://github.com/itsrohit86) · [LinkedIn](https://www.linkedin.com/in/rohit-j-34a394224/)
