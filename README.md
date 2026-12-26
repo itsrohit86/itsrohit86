@@ -101,9 +101,11 @@ A business-focused case study covering hotel booking data quality, normalized sc
 - Identified OTA discount intensity of 7.31% versus a platform average of 5.34%.
 - Compared coupon and no-coupon cancellation behaviour and net amount per room.
 - Built a Python holiday-proximity tagger using the Nager.Date API with an offline fallback.
-- Documented analytical corrections, assumptions, data privacy, and business recommendations.
+- Documented Power Query M cleaning, DAX measure design, 3NF-style relational modelling, SQL ETL, and window-function analysis.
+- Added a step-by-step methodology, reproducible aggregate results, visual findings, and transparent quality-review notes.
 
-**Repository:** [Hotel Bookings Business Analytics](https://github.com/itsrohit86/itsrohit86/tree/main/hotel-bookings-business-analytics)
+**Repository:** [Hotel Bookings Business Analytics](https://github.com/itsrohit86/itsrohit86/tree/main/hotel-bookings-business-analytics)  
+**Detailed walkthrough:** [How the project was built, step by step](https://github.com/itsrohit86/itsrohit86/blob/main/hotel-bookings-business-analytics/docs/PROJECT_WALKTHROUGH.md)
 
 
 ### 🧾 Retail Sales & Financial Analytics Application
