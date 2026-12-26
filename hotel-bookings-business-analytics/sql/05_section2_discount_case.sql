@@ -132,3 +132,69 @@ SELECT coupon_code, COUNT(*) AS completed_bookings,
 FROM valid_ota_coupon
 GROUP BY coupon_code
 ORDER BY discount_depth_pct DESC;
+
+
+-- B2 continued: compare OTA versus platform mix for loyalty tier and home city.
+-- This uses all valid booking statuses, consistently with the customer-mix
+-- comparison in the submitted assessment (not just Completed bookings).
+
+WITH valid_bookings AS (
+    SELECT b.booking_channel, c.customer_loyalty_tier
+    FROM hotel_bookings AS b
+    JOIN customers AS c ON c.customer_id = b.customer_id
+    WHERE b.checkout_date > b.checkin_date
+      AND b.booking_date >= c.customer_signup_date
+      AND b.num_rooms > 0
+)
+SELECT
+    customer_loyalty_tier AS dimension_value,
+    ROUND(
+        100.0 * SUM(booking_channel = 'OTA')
+        / SUM(SUM(booking_channel = 'OTA')) OVER (),
+        2
+    ) AS ota_share_pct,
+    ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 2)
+        AS platform_share_pct
+FROM valid_bookings
+GROUP BY customer_loyalty_tier
+ORDER BY dimension_value;
+
+
+WITH valid_bookings AS (
+    SELECT b.booking_channel, c.customer_home_city
+    FROM hotel_bookings AS b
+    JOIN customers AS c ON c.customer_id = b.customer_id
+    WHERE b.checkout_date > b.checkin_date
+      AND b.booking_date >= c.customer_signup_date
+      AND b.num_rooms > 0
+)
+SELECT
+    customer_home_city AS dimension_value,
+    ROUND(
+        100.0 * SUM(booking_channel = 'OTA')
+        / SUM(SUM(booking_channel = 'OTA')) OVER (),
+        2
+    ) AS ota_share_pct,
+    ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 2)
+        AS platform_share_pct
+FROM valid_bookings
+GROUP BY customer_home_city
+ORDER BY dimension_value;
+
+
+-- B4 supporting leading indicator: weekly completed OTA Individual bookings.
+-- Compare each week with a trailing 8-week baseline during a controlled test.
+SELECT
+    YEARWEEK(checkin_date, 3) AS iso_year_week,
+    COUNT(*) AS completed_ota_individual_bookings,
+    SUM(total_amount) AS realized_revenue_inr
+FROM hotel_bookings AS b
+JOIN customers AS c ON c.customer_id = b.customer_id
+WHERE b.checkout_date > b.checkin_date
+  AND b.booking_date >= c.customer_signup_date
+  AND b.num_rooms > 0
+  AND b.booking_status = 'Completed'
+  AND b.booking_channel = 'OTA'
+  AND c.customer_segment = 'Individual'
+GROUP BY YEARWEEK(checkin_date, 3)
+ORDER BY iso_year_week;
