@@ -1,0 +1,6 @@
+data/hotel_bookings.csv
+data/hotel_bookings (1).csv
+results/tagged_hotel_bookings_2024.csv
+*.pbix
+__pycache__/
+.venv/
