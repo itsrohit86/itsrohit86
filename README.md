@@ -104,8 +104,20 @@ A business-focused case study covering hotel booking data quality, normalized sc
 - Documented Power Query M cleaning, DAX measure design, 3NF-style relational modelling, SQL ETL, and window-function analysis.
 - Added a step-by-step methodology, reproducible aggregate results, visual findings, and transparent quality-review notes.
 
-**Repository:** [Hotel Bookings Business Analytics](https://github.com/itsrohit86/itsrohit86/tree/main/hotel-bookings-business-analytics)  
-**Detailed walkthrough:** [How the project was built, step by step](https://github.com/itsrohit86/itsrohit86/blob/main/hotel-bookings-business-analytics/docs/PROJECT_WALKTHROUGH.md)
+**Repository:** [Hotel Bookings Business Analytics](https://github.com/itsrohit86/hotel-bookings-business-analytics)  
+**Detailed walkthrough:** [How the project was built, step by step](https://github.com/itsrohit86/hotel-bookings-business-analytics/blob/main/docs/PROJECT_WALKTHROUGH.md)
+
+### 🍕 Domino's Pizza SQL Analytics
+**SQL · Business & Sales Analysis · Customer & Product Analytics**
+
+A developing SQL portfolio project organised around practical pizza-sales questions, including revenue, orders, product performance, customer segmentation, and time-series analysis.
+
+- Documents 25 scoped business questions and a 40-question learning roadmap.
+- Includes a lightweight relational schema, sanitized customer sample, and portfolio review notes.
+- Focuses on JOINs, aggregations, CTEs, subqueries, and window-function analysis.
+- **Current status:** the project documentation and schema are available; the executable SQL analysis file still needs to be added before the project is fully reproducible.
+
+**Repository:** [Domino's Pizza SQL Analytics](https://github.com/itsrohit86/dominos-pizza-sql-analytics)
 
 
 ### 🧾 Retail Sales & Financial Analytics Application
