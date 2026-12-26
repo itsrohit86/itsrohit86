@@ -1,0 +1,5 @@
+booking_channel,completed_bookings,gross_revenue_inr,discount_amount_inr,net_revenue_inr,discount_intensity_pct,platform_discount_intensity_pct,gap_vs_platform_pp
+Corporate Portal,2382,81541928.64,3392161.68,78149766.96,4.1600,5.3412,-1.1812
+Direct Website,1708,56205902.45,2456598.66,53749303.79,4.3707,5.3412,-0.9705
+OTA,3102,104703731.27,7655907.08,97047824.19,7.3120,5.3412,1.9707
+Travel Agent,1884,62028864.17,2758366.50,59270497.67,4.4469,5.3412,-0.8943
